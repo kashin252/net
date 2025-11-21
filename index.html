@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ネットワークスペシャリスト 150本ノック</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ネットワークスペシャリスト 150本ノック</h1>
+            
+            <div class="filter-container">
+                <label for="unit-select">学習する単元：</label>
+                <select id="unit-select" onchange="filterCards()">
+                    <option value="all">すべて (150問)</option>
+                    <option value="layer12">1. 基礎・物理・データリンク・無線 (30問)</option>
+                    <option value="layer34">2. IP・ルーティング・TCP/UDP (30問)</option>
+                    <option value="app">3. アプリケーション層・サービス (30問)</option>
+                    <option value="security">4. セキュリティ・認証・VPN (30問)</option>
+                    <option value="design">5. 設計・運用・新技術 (30問)</option>
+                </select>
+            </div>
+
+            <div class="timer-container">
+                <span class="timer-label">思考時間:</span>
+                <span id="timer">0.00</span>
+                <span class="timer-unit">秒</span>
+            </div>
+
+            <p id="progress">1 / 150</p>
+        </header>
+
+        <div class="card-container" onclick="flipCard(event)">
+            <div class="card" id="flashcard">
+                <div class="card-face card-front">
+                    <span class="category-tag" id="category">カテゴリ</span>
+                    <p id="question">問題読み込み中...</p>
+                    <p class="instruction">タップして裏を見る</p>
+                </div>
+                <div class="card-face card-back">
+                    <p class="answer-label">答え</p>
+                    <p id="answer">答え</p>
+                    <p id="explanation" class="explanation">解説</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevCard()">← 前へ</button>
+            <button onclick="shuffleCards()">シャッフル</button>
+            <button onclick="nextCard()">次へ →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
